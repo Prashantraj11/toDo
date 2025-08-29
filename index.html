@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>RCRM — Company Profile Redesign — Prototype</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Inline SVG icons -->
+  <svg style="display:none" aria-hidden="true" focusable="false">
+    <symbol id="ic-plus" viewBox="0 0 24 24">
+      <path d="M11 11V5a1 1 0 1 1 2 0v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-call" viewBox="0 0 24 24">
+      <path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.1-.22 12.9 12.9 0 0 0 4 .64 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.38a1 1 0 0 1 1 1 12.9 12.9 0 0 0 .64 4 1 1 0 0 1-.22 1.1L6.6 10.8z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24">
+      <path d="M20 4H4a2 2 0 0 0-2 2v1l10 6 10-6V6a2 2 0 0 0-2-2zm0 6.236-8.553 5.132a1 1 0 0 1-1.002 0L2 10.236V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-7.764z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-more" viewBox="0 0 24 24">
+      <path d="M6 12a2 2 0 1 1-4.001.001A2 2 0 0 1 6 12zm8 0a2 2 0 1 1-4.001.001A2 2 0 0 1 14 12zm8 0a2 2 0 1 1-4.001.001A2 2 0 0 1 22 12z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-edit" viewBox="0 0 24 24">
+      <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm18.71-11.04a1 1 0 0 0 0-1.41l-2.51-2.51a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 2-1.66z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24">
+      <path d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm11.71 18.29-3.4-3.4a10 10 0 1 0-1.41 1.41l3.4 3.4a1 1 0 1 0 1.41-1.41z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-filter" viewBox="0 0 24 24">
+      <path d="M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 .8 1.6l-5.6 7.47V19a1 1 0 0 1-1.45.9L10 18.1V13.07L4.2 5.6A1 1 0 0 1 5 4H4a1 1 0 0 0-1 1z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24">
+      <path d="M18.3 5.71a1 1 0 0 0-1.42 0L12 10.59 7.12 5.7A1 1 0 0 0 5.7 7.12L10.59 12l-4.9 4.88a1 1 0 1 0 1.42 1.42L12 13.41l4.88 4.9a1 1 0 0 0 1.42-1.42L13.41 12l4.9-4.88a1 1 0 0 0-.01-1.41z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-user" viewBox="0 0 24 24">
+      <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-5 0-9 3-9 6v1a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-1c0-3-4-6-9-6z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-briefcase" viewBox="0 0 24 24">
+      <path d="M9 3a2 2 0 0 0-2 2v1H5a3 3 0 0 0-3 3v3h20V9a3 3 0 0 0-3-3h-2V5a2 2 0 0 0-2-2H9zm6 3H9V5h6v1zM2 14v4a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-4H2z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <header class="page-header">
+    <div class="crumbs">Companies /</div>
+    <div class="identity">
+      <div class="title" title="Dunder Mifflin Paper Company, Inc.">Dunder Mifflin Paper Company, Inc.</div>
+      <div class="meta">
+        <span>Scranton, PA</span>
+        <span class="dot">•</span>
+        <span>Owner: Michael Scott</span>
+        <span class="dot">•</span>
+        <span class="tag">Client</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="btnAddJob"><svg><use href="#ic-plus"/></svg> Add Job</button>
+      <button class="btn" id="btnLogCall"><svg><use href="#ic-call"/></svg> Log Call</button>
+      <button class="btn"><svg><use href="#ic-plus"/></svg> Add Contact</button>
+      <button class="btn"><svg><use href="#ic-mail"/></svg> Email</button>
+      <button class="btn icon"><svg><use href="#ic-more"/></svg></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary -->
+    <section class="card summary" aria-label="Company Summary">
+      <div class="card-title">
+        <h2>Summary</h2>
+        <button class="btn sm ghost"><svg><use href="#ic-edit"/></svg> Edit details</button>
+      </div>
+      <div class="summary-grid" id="summaryGrid">
+        <div class="row"><span class="label">Website</span><a href="#" class="value">dundermifflin.com</a></div>
+        <div class="row"><span class="label">Industry</span><span class="value">Paper & Office Supplies</span></div>
+        <div class="row" data-empty="true"><span class="label">Annual Revenue</span><span class="value">Not available</span></div>
+        <div class="row"><span class="label">Address</span><span class="value">1725 Slough Ave, Scranton, PA</span></div>
+        <div class="row" data-empty="true"><span class="label">GST/VAT</span><span class="value">Not available</span></div>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <section class="kpis" aria-label="Key Metrics">
+      <button class="kpi" data-target="tab-jobs">
+        <span class="kpi-value">6</span>
+        <span class="kpi-label">Open Jobs</span>
+      </button>
+      <button class="kpi" data-target="tab-candidates">
+        <span class="kpi-value">14</span>
+        <span class="kpi-label">Candidates in Pipeline</span>
+      </button>
+      <button class="kpi" data-target="tab-activities">
+        <span class="kpi-value">2d</span>
+        <span class="kpi-label">Last Activity</span>
+      </button>
+      <button class="kpi" data-target="tab-activities">
+        <span class="kpi-value">Mon</span>
+        <span class="kpi-label">Next Task</span>
+      </button>
+    </section>
+
+    <!-- Tabs -->
+    <div class="tabs" role="tablist" aria-label="Company Sections">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="jobs">Jobs</button>
+      <button class="tab" role="tab" data-tab="contacts">Contacts</button>
+      <button class="tab" role="tab" data-tab="candidates">Candidates</button>
+      <button class="tab" role="tab" data-tab="activities" id="tabActivities">Activities</button>
+      <button class="tab" role="tab" data-tab="emails">Emails</button>
+      <button class="tab" role="tab" data-tab="related">Related</button>
+  <button class="tab" role="tab" data-tab="refs">References</button>
+    </div>
+
+    <!-- Tab Panels -->
+    <section id="tab-jobs" class="panel active" role="tabpanel" aria-labelledby="Jobs">
+      <div class="panel-header">
+        <div class="search">
+          <svg class="icon"><use href="#ic-search"/></svg>
+          <input type="search" placeholder="Search jobs" aria-label="Search jobs">
+        </div>
+        <div class="filters">
+          <button class="chip selected">Open</button>
+          <button class="chip">Closed</button>
+          <button class="chip">On hold</button>
+          <button class="btn sm ghost"><svg><use href="#ic-filter"/></svg> Filters</button>
+        </div>
+      </div>
+
+      <ul class="list">
+        <li class="row">
+          <div class="left"><svg class="avatar"><use href="#ic-briefcase"/></svg>
+            <div>
+              <div class="title">Sales Manager</div>
+              <div class="meta">Scranton • Pipeline: 8 • Updated 1d ago</div>
+            </div>
+          </div>
+          <div class="right">
+            <button class="btn xs">View pipeline</button>
+            <button class="btn xs ghost">Change status</button>
+            <button class="btn icon"><svg><use href="#ic-more"/></svg></button>
+          </div>
+        </li>
+        <li class="row">
+          <div class="left"><svg class="avatar"><use href="#ic-briefcase"/></svg>
+            <div>
+              <div class="title">Account Executive</div>
+              <div class="meta">Remote • Pipeline: 3 • Updated 2d ago</div>
+            </div>
+          </div>
+          <div class="right">
+            <button class="btn xs">View pipeline</button>
+            <button class="btn xs ghost">Change status</button>
+            <button class="btn icon"><svg><use href="#ic-more"/></svg></button>
+          </div>
+        </li>
+        <li class="row">
+          <div class="left"><svg class="avatar"><use href="#ic-briefcase"/></svg>
+            <div>
+              <div class="title">Warehouse Supervisor</div>
+              <div class="meta">On-site • Pipeline: 2 • Updated 3h ago</div>
+            </div>
+          </div>
+          <div class="right">
+            <button class="btn xs">View pipeline</button>
+            <button class="btn xs ghost">Change status</button>
+            <button class="btn icon"><svg><use href="#ic-more"/></svg></button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="tab-contacts" class="panel" role="tabpanel">
+      <div class="empty">
+        <svg class="empty-ic"><use href="#ic-user"/></svg>
+        <p>No contacts yet.</p>
+        <button class="btn"><svg><use href="#ic-plus"/></svg> Add Contact</button>
+      </div>
+    </section>
+
+    <section id="tab-candidates" class="panel" role="tabpanel">
+      <div class="panel-header">
+        <div class="search">
+          <svg class="icon"><use href="#ic-search"/></svg>
+          <input type="search" placeholder="Search candidates">
+        </div>
+        <div class="filters">
+          <button class="chip">Prospect</button>
+          <button class="chip selected">In pipeline</button>
+          <button class="chip">Hired</button>
+        </div>
+      </div>
+      <ul class="list">
+        <li class="row">
+          <div class="left"><svg class="avatar"><use href="#ic-user"/></svg>
+            <div>
+              <div class="title">Jim Halpert</div>
+              <div class="meta">AE • Pipeline: Interview • Updated 3h ago</div>
+            </div>
+          </div>
+          <div class="right">
+            <button class="btn xs ghost"><svg><use href="#ic-mail"/></svg> Email</button>
+            <button class="btn icon"><svg><use href="#ic-more"/></svg></button>
+          </div>
+        </li>
+        <li class="row">
+          <div class="left"><svg class="avatar"><use href="#ic-user"/></svg>
+            <div>
+              <div class="title">Stanley Hudson</div>
+              <div class="meta">Sales • Pipeline: Screen • Updated 1d ago</div>
+            </div>
+          </div>
+          <div class="right">
+            <button class="btn xs ghost"><svg><use href="#ic-mail"/></svg> Email</button>
+            <button class="btn icon"><svg><use href="#ic-more"/></svg></button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="tab-activities" class="panel" role="tabpanel" aria-labelledby="Activities">
+      <div class="panel-header">
+        <div class="search">
+          <svg class="icon"><use href="#ic-search"/></svg>
+          <input id="activitiesSearch" type="search" placeholder="Search activities (press / to focus)" aria-label="Search activities">
+        </div>
+        <div class="filters">
+          <div class="chips">
+            <button class="chip">All</button>
+            <button class="chip">Notes</button>
+            <button class="chip selected">Calls</button>
+            <button class="chip">Tasks</button>
+            <button class="chip">Meetings</button>
+          </div>
+          <div class="chips">
+            <button class="chip selected">Last 7 days</button>
+            <button class="chip">Last 30 days</button>
+          </div>
+        </div>
+      </div>
+      <ol class="timeline">
+        <li>
+          <div class="time">Today, 10:15</div>
+          <div class="item">
+            <div class="badge call">Call</div>
+            <div class="text"><strong>Jim</strong> called <strong>Pam</strong> about Sales Manager role. Outcome: Positive.</div>
+          </div>
+        </li>
+        <li>
+          <div class="time">Tue</div>
+          <div class="item">
+            <div class="badge note">Note</div>
+            <div class="text">Client requested adjusted quota details for AE role.</div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="tab-emails" class="panel" role="tabpanel">
+      <div class="empty">
+        <svg class="empty-ic"><use href="#ic-mail"/></svg>
+        <p>No emails yet.</p>
+      </div>
+    </section>
+
+    <section id="tab-related" class="panel" role="tabpanel">
+      <div class="grid-two">
+        <div class="card">
+          <div class="card-title"><h3>Deals</h3></div>
+          <p>No open deals.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><h3>Hotlists</h3></div>
+          <p>Key Accounts 2025</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design References (images & video from assgn folder) -->
+    <section id="tab-refs" class="panel" role="tabpanel" aria-labelledby="References">
+      <div class="card">
+        <div class="card-title"><h3>Design References</h3></div>
+        <div class="gallery" aria-label="Reference gallery">
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 181713.png" alt="Reference 181713" />
+          </figure>
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 211514.png" alt="Reference 211514" />
+          </figure>
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 211637.png" alt="Reference 211637" />
+          </figure>
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 211725.png" alt="Reference 211725" />
+          </figure>
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 211736.png" alt="Reference 211736" />
+          </figure>
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 211745.png" alt="Reference 211745" />
+          </figure>
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 211754.png" alt="Reference 211754" />
+          </figure>
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 211804.png" alt="Reference 211804" />
+          </figure>
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 211810.png" alt="Reference 211810" />
+          </figure>
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 211818.png" alt="Reference 211818" />
+          </figure>
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 211827.png" alt="Reference 211827" />
+          </figure>
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 211836.png" alt="Reference 211836" />
+          </figure>
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 211910.png" alt="Reference 211910" />
+          </figure>
+          <figure>
+            <img src="assgn/Screenshot 2025-08-29 211950.png" alt="Reference 211950" />
+          </figure>
+          <figure class="video">
+            <video src="assgn/2025-08-29 21-23-51.mkv" controls preload="metadata"></video>
+            <figcaption class="muted">If the video doesn't play in your browser, convert to MP4 (H.264).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Job Modal -->
+  <div id="modalAddJob" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="addJobTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="addJobTitle"><svg><use href="#ic-briefcase"/></svg> Add Job</h3>
+        <button class="btn icon close" data-close="modalAddJob"><svg><use href="#ic-close"/></svg></button>
+      </div>
+      <form class="form">
+        <label>Job Title
+          <input type="text" placeholder="e.g., Sales Manager" required />
+        </label>
+        <label>Location
+          <input type="text" placeholder="City, State or Remote" />
+        </label>
+        <label>Status
+          <select>
+            <option>Open</option>
+            <option>On hold</option>
+            <option>Closed</option>
+          </select>
+        </label>
+        <div class="row-between">
+          <a href="#" class="link">More details</a>
+          <div class="actions">
+            <button type="button" class="btn ghost" data-close="modalAddJob">Cancel</button>
+            <button type="submit" class="btn primary">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Log Call Drawer -->
+  <div id="drawerLogCall" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="logCallTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3 id="logCallTitle"><svg><use href="#ic-call"/></svg> Log Call</h3>
+        <button class="btn icon close" data-close="drawerLogCall"><svg><use href="#ic-close"/></svg></button>
+      </div>
+      <form class="form">
+        <label>Outcome
+          <select autofocus>
+            <option>Positive</option>
+            <option>Neutral</option>
+            <option>Negative</option>
+            <option>No answer</option>
+          </select>
+        </label>
+        <label>Duration
+          <input type="text" placeholder="e.g., 12m" />
+        </label>
+        <label>Notes
+          <textarea rows="5" placeholder="Key points, next steps..."></textarea>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" /> Save & add another
+        </label>
+        <div class="actions">
+          <button type="button" class="btn ghost" data-close="drawerLogCall">Cancel</button>
+          <button type="submit" class="btn primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox for gallery -->
+  <div id="lightbox" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Preview">
+    <div class="modal" style="width:min(92vw, 1100px)">
+      <div class="modal-head">
+        <h3>Preview</h3>
+        <button class="btn icon" data-close="lightbox"><svg><use href="#ic-close"/></svg></button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" alt="Preview" style="max-width:100%;height:auto;display:none" />
+        <video id="lightboxVideo" style="width:100%;max-height:78vh;display:none" controls></video>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
